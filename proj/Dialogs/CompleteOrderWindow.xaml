@@ -1,0 +1,128 @@
+﻿<Window x:Class="proj.Dialogs.CompleteOrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:proj.Dialogs"
+        mc:Ignorable="d"
+        Title="Завершение заявки и списание материалов"
+        Height="610" Width="640"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource AppBackgroundBrush}"
+        FontFamily="Segoe UI"
+        Loaded="Window_Loaded">
+
+    <Grid Margin="16">
+        <Border Style="{StaticResource CardBorderStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Заголовок -->
+                <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                    <TextBlock Text="Завершение ремонтных работ"
+                               FontSize="17"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                    <TextBlock x:Name="OrderInfoTextBlock"
+                               Text="Заявка Z-2026-0001"
+                               FontSize="13"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Margin="0,3,0,0"/>
+                </StackPanel>
+
+                <!-- Отчёт -->
+                <StackPanel Grid.Row="1" Margin="0,0,0,14">
+                    <TextBlock Text="Отчёт о выполненных работах *"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Margin="0,0,0,4"/>
+                    <TextBox x:Name="ReportTextBox"
+                             Height="74"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             VerticalContentAlignment="Top"
+                             Padding="8"/>
+                </StackPanel>
+
+                <!-- Добавление материала -->
+                <StackPanel Grid.Row="2" Margin="0,0,0,10">
+                    <TextBlock Text="Списание материалов и запчастей (необязательно)"
+                               FontSize="13"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               Margin="0,0,0,6"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <ComboBox x:Name="MaterialComboBox"
+                                  Grid.Column="0"
+                                  Height="34"
+                                  DisplayMemberPath="DisplayText"/>
+
+                        <TextBox x:Name="QuantityTextBox"
+                                 Grid.Column="2"
+                                 Height="34"
+                                 Text="1"
+                                 HorizontalContentAlignment="Center"/>
+
+                        <Button Grid.Column="4"
+                                Content="+ Добавить"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Click="AddMaterialButton_Click"/>
+                    </Grid>
+                </StackPanel>
+
+                <!-- Таблица выбранных для списания материалов -->
+                <DataGrid x:Name="SelectedMaterialsDataGrid" Grid.Row="3">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Код" Binding="{Binding Code}" Width="75"/>
+                        <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="Кол-во" Binding="{Binding QuantityText}" Width="90"/>
+                        <DataGridTextColumn Header="Цена" Binding="{Binding PriceText}" Width="95"/>
+                        <DataGridTextColumn Header="Сумма" Binding="{Binding TotalText}" Width="95"/>
+                        <DataGridTemplateColumn Width="70">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Удалить"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Foreground="#DC2626"
+                                            FontSize="12"
+                                            Cursor="Hand"
+                                            Click="RemoveMaterialButton_Click"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Нижние кнопки -->
+                <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                    <Button Content="Отмена"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Margin="0,0,8,0"
+                            Click="CancelButton_Click"/>
+                    <Button x:Name="CompleteButton"
+                            Content="Завершить заявку"
+                            Style="{StaticResource SuccessButtonStyle}"
+                            Click="CompleteButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
